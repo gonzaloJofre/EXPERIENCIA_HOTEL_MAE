@@ -140,7 +140,7 @@
                         <h5><b>NPS</b></h5>
                     </div>
                     <div class="indicador-valor">
-                        {{ $npsValor !== null ? number_format($npsValor, 1, '.', '') : '-' }}%
+                        {{ $npsValor !== null ? number_format($npsValor, 1, '.', '') : '-' }}
                     </div>
                     <div class="indicador-descripcion">
                         Promedio sobre 10
@@ -406,6 +406,12 @@
                 <div class="col-xl-6">
                     <div class="card dashboard-card border-0 shadow-sm h-100">
                         <div class="card-body p-4 text-center recomendacion-card">
+                            {{-- <div class="resultados-area-icono comentarios-icono-mae">
+                            </div> --}}
+                            <div class="comentarios-marca-mae">
+                                <i class="bi bi-building"></i>
+                                HOTEL MAE
+                            </div>
                             <div class="section-title text-center">
                                 <h2>
                                     Recomendación de Hotel MAE
@@ -414,17 +420,45 @@
                             {{-- <div class="section-description">
                                 Qué tan probable es que los huéspedes recomienden su experiencia en Hotel MAE.
                             </div> --}}
+                            
+                            {{-- Resultados de recomendación en dos cards --}}
+                            <div class="row g-3 recomendacion-resultados">
+                                {{-- Primera card: promedio de respuestas --}}
+                                <div class="col-6">
+                                    <div class="recomendacion-mini-card h-100">
+                                        <div class="recomendacion-mini-valor" id="npsValor">
+                                            -
+                                        </div>
 
-                            <div class="recomendacion-etiqueta">
-                                Resultado de recomendación
-                            </div>
-                            <div class="recomendacion-valor">
-                                <span id="npsValor">
-                                    -
-                                </span>
-                            </div>
-                            <div class="recomendacion-ayuda">
-                                Escala NPS: 0 a 10 puntos.
+                                        <div class="recomendacion-mini-titulo">
+                                            Promedio de recomendación
+                                        </div>
+
+                                        <div class="recomendacion-mini-ayuda">
+                                            Escala de respuestas NPS (0 a 10)
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Segunda card: balance de promotores y detractores --}}
+                                <div class="col-6">
+                                    <div class="recomendacion-mini-card h-100">
+                                        <div class="recomendacion-mini-valor" id="npsBalance">
+                                            {{ ($promotores + $neutros + $detractores) > 0
+                                                ? round((($promotores - $detractores) /
+                                                ($promotores + $neutros + $detractores)) * 100, 1)
+                                                : 0 }}%
+                                        </div>
+
+                                        <div class="recomendacion-mini-titulo">
+                                            Balance de recomendación
+                                        </div>
+
+                                        <div class="recomendacion-mini-ayuda">
+                                            Promotores menos detractores
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             {{-- Separador antes del gráfico --}}
@@ -560,11 +594,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="comentarios-contador-mae">
+                {{-- <div class="comentarios-contador-mae">
                     <span>
                         {{ $totalComentarios == 1 ? 'comentario recibido' : 'comentarios recibidos' }}
                     </span>
-                </div>
+                </div> --}}
             </div>
             
             @if($totalComentarios > 0)
@@ -816,7 +850,7 @@
         xAxis: {
             categories: labelsAreasMensuales,
             title: {
-                text: 'Período',
+                text: 'Periodo',
                 style: {
                     color: '#1E4F63',
                     fontWeight: '700'
@@ -908,7 +942,7 @@
 
     // REcomendación
     const npsTexto = npsValor > 0 ? `${npsValor}` : `${npsValor}`;
-    document.getElementById('npsValor').innerText = `${npsTexto} %`;
+    document.getElementById('npsValor').innerText = `${npsTexto}`;
 
     // Evaluación de huéspedes
     const ctxNps = document.getElementById('graficoNps').getContext('2d');

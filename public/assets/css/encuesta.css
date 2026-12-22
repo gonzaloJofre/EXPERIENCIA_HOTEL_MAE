@@ -8,7 +8,7 @@
 
 .encuesta-banner{
     display: block;
-}   
+}
 
 .encuesta-body{
     padding: 35px 45px;
@@ -22,7 +22,7 @@
     align-items: center;
     justify-content: center;
     gap: 22px;
-    padding: 24px 30px 5px;
+    padding: 15px 30px 0px;
     background-color: #FFFFFF;
 }
 
@@ -126,11 +126,19 @@
 
 }
 
-.seleccion-opciones{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:16px;
+.seleccion-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
+
+/* Restaurante centrado en la segunda fila */
+.seleccion-opciones .opcion-seccion:nth-child(3) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+}
+
 
 .opcion-seccion{
     position:relative;
@@ -234,18 +242,14 @@
 }
 
 
-@media (max-width:768px){
-
-    .seleccion-opciones{
-        grid-template-columns:1fr;
-
+@media (max-width: 768px) {
+    .seleccion-opciones {
+        grid-template-columns: 1fr;
     }
 
-    .opcion-seccion{
-
-        min-height:85px;
-        padding:17px;
-
+    .seleccion-opciones .opcion-seccion:nth-child(3) {
+        grid-column: auto;
+        width: 100%;
     }
 
     .opcion-icono{
@@ -256,10 +260,10 @@
 }
 
 /*Secciones para desplegar.. */
-.seccion-encuesta{
+/* .seccion-encuesta{
     margin-top: 10px;
     margin-bottom: 30px;
-}
+} */
 
 .seccion-header{
     padding: 10px 5px 20px;
@@ -348,7 +352,6 @@
     cursor: not-allowed;
 }
 
-
 /* Barra Progreso */
 /**/
 .encuesta-progreso{
@@ -396,7 +399,7 @@
     height: 70px;
     font-size: larger;
     border-radius: 10px;
-    background: #0d3551;
+    background: #163D4D;
     color: #ffffff;
     letter-spacing: 0.2px;
     cursor: pointer;
@@ -470,7 +473,7 @@
 .encuesta-footer{
     width: 100%;
     background-color: #163D4D;
-    padding: 28px 20px;
+    padding: 30px 20px;
     margin-top: 40px;
 }
 
@@ -684,3 +687,453 @@
     }
 
 }
+
+/*Nuevo diseño de Encuesta*/
+:root {
+    --mae-azul: #193650;
+    --mae-azul-hover: #244e70;
+    --mae-azul-claro: #edf3f8;
+    --mae-borde: #dce4ea;
+}
+
+/* Encabezado blanco */
+.encuesta-identidad {
+    background: #ffffff;
+    text-align: center;
+    padding: 22px 30px 15px;
+}
+
+.encuesta-header-logo {
+    padding: 0;
+    justify-content: center;
+}
+
+.encuesta-logo {
+    width: 105px;
+    height: 105px;
+}
+
+.encuesta-titulo-principal {
+    color: #163D4D;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 5px 0 8px;
+}
+
+.encuesta-descripcion-principal {
+    color: #737b83;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* Franja azul MAE */
+.encuesta-banner-mae {
+    background: #163D4D;
+    color: #ffffff;
+    padding: 25px 30px;
+    min-height: 125px;
+}
+
+.banner-etiqueta {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    margin-bottom: 8px;
+}
+
+.encuesta-banner-mae h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.encuesta-banner-mae p {
+    color: #ffffff;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Contenedor general */
+.encuesta-container {
+    max-width: 900px;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 35px rgba(25, 54, 80, .12);
+}
+
+.encuesta-body {
+    padding: 25px 30px;
+}
+
+/* Secciones */
+.seccion-header {
+    border-bottom: 0;
+    padding: 5px 5px 15px;
+}
+
+.seccion-titulo {
+    color: var(--mae-azul);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.seccion-descripcion {
+    color: #77818a;
+    font-size: 12px;
+}
+
+/* Barra de progreso */
+.encuesta-progreso-fondo {
+    background: #e8edf1;
+    height: 5px;
+}
+
+.encuesta-progreso-barra {
+    background: var(--mae-azul);
+}
+
+/* TARJETAS para preguntas */
+
+.pregunta-encuesta {
+    background: #ffffff;
+    border: 1px solid var(--mae-borde);
+    border-radius: 11px;
+    padding: 17px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 7px rgba(25, 54, 80, .055);
+}
+
+.pregunta-titulo {
+    color: var(--mae-azul);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.pregunta-respuesta {
+    color: #465563;
+    font-size: 13px;
+}
+
+/* Opciones de respuesta */
+.pregunta-respuesta .form-check {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 7px 10px 7px 30px;
+    margin: 5px 0;
+    border: 1px solid var(--mae-borde);
+    border-radius: 8px;
+    background: #ffffff;
+    transition: all .2s ease;
+}
+
+.pregunta-respuesta .form-check:has(.form-check-input:checked) {
+    border-color: var(--mae-azul);
+    background: var(--mae-azul-claro);
+}
+
+.pregunta-respuesta .form-check-input {
+    accent-color: var(--mae-azul);
+}
+
+.pregunta-respuesta .form-check-label {
+    color: var(--mae-azul);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Caritas: mantener los emojis que genera el tipo de pregunta */
+.pregunta-respuesta .form-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* COMENTARIOS */
+.comentario-opcional {
+    margin-top: 9px !important;
+}
+
+.comentario-opcional label {
+    display: block;
+    color: var(--mae-azul);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.comentario-opcional textarea,
+.pregunta-respuesta textarea {
+    width: 100%;
+    min-height: 70px !important;
+    height: 70px !important;
+    max-height: 120px;
+    resize: vertical;
+    border: 1px solid var(--mae-borde);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #465563;
+    background: #ffffff;
+}
+
+.comentario-opcional textarea:focus,
+.pregunta-respuesta textarea:focus {
+    border-color: var(--mae-azul);
+    box-shadow: 0 0 0 2px rgba(25, 54, 80, .10);
+    outline: none;
+}
+
+/* Botones */
+.btn-mae-continuar,
+#btn-comenzar {
+    background: var(--mae-azul) !important;
+    border-color: var(--mae-azul) !important;
+    color: #ffffff !important;
+}
+
+.btn-mae-continuar:hover,
+#btn-comenzar:hover {
+    background: var(--mae-azul-hover) !important;
+    color: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .encuesta-identidad {
+        padding: 18px 15px;
+    }
+
+    .encuesta-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .encuesta-banner-mae {
+        padding: 20px;
+    }
+
+    .encuesta-banner-mae h2 {
+        font-size: 20px;
+    }
+
+    .encuesta-body {
+        padding: 18px 14px;
+    }
+
+    .pregunta-encuesta {
+        padding: 14px;
+    }
+
+    .pregunta-titulo {
+        font-size: 13px;
+    }
+}
+
+
+/****** Caras para preguntas *******/
+.caras {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px !important;
+    margin-top: 12px !important;
+}
+
+.caras > div {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center;
+    min-height: 82px;
+    padding: 7px 4px;
+    border: 1px solid #DCE4EA;
+    border-radius: 10px;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: all .22s ease;
+}
+
+.caras input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.caras label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer;
+}
+
+.caras label i {
+    font-size: 31px !important;
+    color: var(--color);
+    transition: transform .22s ease, filter .22s ease;
+}
+
+.caras p {
+    color: #193650;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+    margin: 4px 0 0;
+}
+
+/* Hover: resaltar el color propio de cada carita */
+.caras > div:hover {
+    border-color: var(--color);
+    background: #F7FAFC;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(25, 54, 80, .12);
+}
+
+.caras > div:hover label i {
+    transform: scale(1.22);
+    filter: saturate(1.3);
+}
+
+/* Selección */
+.caras > div:has(input:checked) {
+    border: 2px solid #193650;
+    background: #EDF3F8;
+    box-shadow: 0 3px 10px rgba(25, 54, 80, .15);
+}
+
+.caras > div:has(input:checked) label i {
+    transform: scale(1.15);
+}
+
+/* Hover sobre una opción seleccionada */
+.caras > div:has(input:checked):hover {
+    border-color: var(--color);
+}
+
+@media (max-width: 576px) {
+    .caras {
+        gap: 5px !important;
+    }
+
+    .caras > div {
+        min-height: 80px;
+        padding: 7px 2px;
+    }
+
+    .caras label i {
+        font-size: 28px !important;
+    }
+
+    .caras p {
+        font-size: 9px;
+    }
+}
+
+.encuesta-container {
+    margin-bottom: 0 !important;
+}
+
+.seleccion-secciones {
+    margin-bottom: 20px;
+}
+
+.main-panel {
+    padding-bottom: 0 !important;
+}
+
+.pregunta-descripcion {
+    color: #77818a;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: -3px 0 10px;
+}
+
+
+/* Fidelización: alternativas Sí / No en horizontal */
+.pregunta-si-no .pregunta-respuesta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check {
+    display: inline-flex !important;
+    align-items: center;
+    min-width: 95px;
+    min-height: 38px;
+    margin: 0 !important;
+    padding: 8px 15px 8px 35px;
+    border: 1px solid #DCE4EA;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check:has(input:checked) {
+    border-color: #193650;
+    background: #EDF3F8;
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check-label {
+    color: #193650;
+    font-weight: 600;
+}
+
+.pregunta-sin-caritas .pregunta-respuesta .caras {
+    display: none !important;
+}
+
+/* Opciones Sí/No seleccionables como tarjetas */
+.pregunta-si-no .pregunta-respuesta .form-check {
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check * {
+    cursor: pointer;
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check:hover {
+    border-color: #193650;
+    background: #F3F7FA;
+    transform: translateY(-2px);
+}
+
+.pregunta-si-no .pregunta-respuesta .form-check:has(input:checked) {
+    border: 2px solid #193650;
+    background: #EDF3F8;
+}
+
+/* Footer
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* El contenido ocupa el espacio disponible */
+/* .main-panel {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.encuesta-footer {
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+} */ 

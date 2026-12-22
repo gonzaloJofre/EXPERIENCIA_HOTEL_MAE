@@ -53,7 +53,7 @@ body {
 }
 
 .separador{
-    width: 60px;
+    width: 230px;
     height: 3px;
     margin: 28px auto;
     background: #D8C4A0;
@@ -224,5 +224,63 @@ body {
 
     .nps-rating {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* NPS del correo: 11 opciones en una fila */
+.correo-contenido .nps-rating {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 12px;
+}
+
+.correo-contenido .nps-rating .nps-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+    font-size: clamp(10px, 2.5vw, 15px);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.correo-contenido .nps-extremos {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .correo-contenido .nps-rating {
+        gap: 3px;
+    }
+
+    .correo-contenido .nps-rating .nps-numero {
+        font-size: 11px;
+        border-width: 1px;
+    }
+
+    .correo-contenido .nps-extremos {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 350px) {
+    .correo-contenido .nps-rating {
+        gap: 2px;
+    }
+
+    .correo-contenido .nps-rating .nps-numero {
+        font-size: 10px;
     }
 }

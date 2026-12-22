@@ -1179,4 +1179,103 @@
     margin-bottom: 22px;
 }
 
+/* Contenedor de las dos tarjetas de recomendación */
+.recomendacion-resultados {
+    margin-bottom: 20px;
+}
 
+/* Tarjetas individuales */
+.recomendacion-mini-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 22px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 155px;
+}
+
+/* Valor principal */
+.recomendacion-mini-valor {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1E4F63;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Título */
+.recomendacion-mini-titulo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 6px;
+}
+
+/* Descripción */
+.recomendacion-mini-ayuda {
+    font-size: 0.78rem;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+
+/* Tarjeta principal de Recomendación Hotel MAE */
+.dashboard-card.recomendacion-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e9edf2 !important;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Tarjetas internas */
+.recomendacion-mini-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    padding: 22px 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Efecto suave al pasar el cursor */
+.recomendacion-mini-card:hover {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.10);
+    transform: translateY(-2px);
+}
+
+/* Números en azul MAE */
+.recomendacion-mini-valor {
+    color: #1E4F63;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Títulos */
+.recomendacion-mini-titulo {
+    color: #343a40;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Descripciones */
+.recomendacion-mini-ayuda {
+    color: #6c757d;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+/* Separador */
+.recomendacion-separador {
+    border-top: 1px solid #e9edf2;
+    margin: 24px 0;
+}

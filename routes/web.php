@@ -54,7 +54,7 @@ Route::get('/encuesta/enviar_encuesta_test/',                       [EncuestaCon
 // PRUEBA encuesta Hotel
 Route::get('/test', function(){
     $idEncuesta = base64_encode(base64_encode(base64_encode(3)));
-    $idEnvio    = base64_encode(base64_encode(base64_encode(5))); //1,2,3,4
+    $idEnvio    = base64_encode(base64_encode(base64_encode(7))); //Ecuentas realizadas 1,2,3,4,5,6,7
     $idEmpresa  = base64_encode(base64_encode(base64_encode(1)));
     // dd($idEmpresa);
 
@@ -83,3 +83,13 @@ Route::get('/reportes/exportar', function (\Illuminate\Http\Request $request){
     return Excel::download(new ReporteHotelMae($periodo), 'reporte-hotel-mae.xlsx');
 
 })->name('reportes.exportar.excel');
+
+
+
+Route::get('/demo-encuestas/{propuesta}', function ($propuesta) {
+    abort_unless(in_array((int) $propuesta, [1, 2, 3], true), 404);
+
+    return view('encuesta.demo-tres-propuestas', [
+        'propuesta' => (int) $propuesta
+    ]);
+});

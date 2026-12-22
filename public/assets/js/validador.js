@@ -68,7 +68,8 @@ function validarSeccion(seccion) {
         }
 
         // Otros tipos de preguntas
-        let inputs = contenedor.find('[name^="pregunta-"]');
+        // let inputs = contenedor.find('[name^="pregunta-"]');
+        let inputs = contenedor.find('.pregunta-respuesta [name^="pregunta-"]');
 
         if (!inputs.length) {
             return;
@@ -81,10 +82,18 @@ function validarSeccion(seccion) {
         // Radio
         if (inputs.first().attr('type') === 'radio') {
 
-            if(!$(seccion).find('[name="' + nombre + '"]:checked').length){
+            if (contenedor.hasClass('pregunta-sin-caritas')) {
+                return;
+            }
+
+            if (!contenedor.find('.pregunta-respuesta [name="' + nombre + '"]:checked').length) {
 
                 valido = false;
-                mensajes.push({pregunta: numeroPregunta,texto: '-> Selecciona una opción.'});
+                mensajes.push({
+                    pregunta: numeroPregunta,
+                    texto: '-> Selecciona una opción.'
+                });
+
                 contenedor.addClass('error-pregunta');
             }
         }
@@ -92,9 +101,14 @@ function validarSeccion(seccion) {
         // Textarea
         if(inputs.is('textarea')){
 
+            // Los comentarios opcionales no deben validarse como obligatorios.
+            if (contenedor.find('[data-comentario-opcional="true"]').length) {
+                return;
+            }
+
             let valor = inputs.first().val().trim();
 
-            // La categoría "Comentarios" es opcional
+            // La categoría "Comentarios" es opcional.
             let categoria = $(seccion).data('categoria');
 
             if (categoria === 'Comentarios'){

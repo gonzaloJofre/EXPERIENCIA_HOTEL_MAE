@@ -69,58 +69,92 @@ class EncuestaController extends Controller
                 
                 if($estado_encuesta->id_estado == 1){
 
-                    foreach($request->request as $key => $respuesta){
+                    foreach ($request->request as $key => $respuesta) {
 
-                        //Campos para contruir encuesta
-                        if(!str_contains($key, 'pregunta-')){
+                        // Procesar solamente campos de preguntas
+                        if (!str_starts_with($key, 'pregunta-')) {
                             continue;
                         }
 
-                        $partes = explode("-", $key);
+                        $partes = explode('-', $key);
                         $id_pregunta = $partes[1];
 
-                        // Se obtiene el ti po de pregunta
-                        $tipo_pregunta = Pregunta::where(
-                            'id_pregunta',
-                            $id_pregunta
-                        )
-                        ->select('id_tipo_pregunta')
-                        ->first();
-
-                        // dd($tipo_pregunta);
-
-                        if(!$tipo_pregunta){
+                        // Obtener el tipo y la categoría de la pregunta
+                        $preguntaInfo = Pregunta::query()
+                            ->join(
+                                'categoria',
+                                'categoria.id_categoria',
+                                '=',
+                                'pregunta.id_categoria'
+                            )
+                            ->where('pregunta.id_pregunta', $id_pregunta)
+                            ->select(
+                                'pregunta.id_tipo_pregunta',
+                                'categoria.categoria as nombre_categoria'
+                            )
+                            ->first();
+                        
+                        // Los comentarios opcionales pueden quedar vacíos.
+                        if (str_starts_with($pregunta->pregunta, 'Comentario opcional:') &&
+                            (is_null($respuesta) || trim((string) $respuesta) === '')) {
                             continue;
                         }
 
-                        // Respuestas múltiples
+                        if (!$preguntaInfo) {
+                            continue;
+                        }
+
+                        // Identificar respuestas vacías
+                        $respuestaVacia = is_array($respuesta)
+                            ? empty($respuesta)
+                            : (
+                                $respuesta === null ||
+                                trim((string) $respuesta) === ''
+                            );
+
+                        if ($respuestaVacia) {
+
+                            // Comentarios es una categoría opcional
+                            if (
+                                mb_strtolower(trim($preguntaInfo->nombre_categoria))
+                                === 'comentarios'
+                            ) {
+                                continue;
+                            }
+
+                            // Las demás preguntas mantienen su obligatoriedad
+                            throw \Illuminate\Validation\ValidationException::withMessages([
+                                $key => 'Debes responder esta pregunta.'
+                            ]);
+                        }
+
+                        // Procesar respuestas múltiples y opción Otro
                         if (is_array($respuesta)) {
 
-                            //Si seleccionó 'Otro', agregamos el texto ingresado
                             if (in_array('Otro', $respuesta)) {
 
                                 $textoOtro = $request->input(
                                     'otro-' . $id_pregunta
                                 );
 
-                                if(!empty($textoOtro)){
+                                if (!empty($textoOtro)) {
+
                                     $indiceOtro = array_search(
                                         'Otro',
                                         $respuesta
                                     );
 
-                                    if($indiceOtro !== false){
+                                    if ($indiceOtro !== false) {
                                         $respuesta[$indiceOtro] =
                                             'Otro: ' . $textoOtro;
                                     }
                                 }
                             }
 
-                            //Covertir respiestas múltiples que se speraran po '|'
                             $respuesta = implode('|', $respuesta);
                         }
 
-                        // Registrar respuesta
+                        // Registrar solamente respuestas válidas
                         $this->registrar_respuesta(
                             $id_envio,
                             $empresa,
@@ -128,23 +162,24 @@ class EncuestaController extends Controller
                             $respuesta
                         );
 
-                        //Detectar NPS 
-                        if($tipo_pregunta->id_tipo_pregunta == 1){
+                        // Evaluar NPS
+                        if ($preguntaInfo->id_tipo_pregunta == 1) {
 
                             $nps_valor = (int) $respuesta;
 
-                            if($nps_valor <= 6){
+                            if ($nps_valor <= 6) {
                                 $bandera_nps = true;
                             }
-                        }
-                        //Detectar cualesson los comentarios 
-                        elseif(
-                            $tipo_pregunta->id_tipo_pregunta == 3 &&
-                            strlen(trim($respuesta)) > 0
-                        ){
+
+                        } elseif (
+                            $preguntaInfo->id_tipo_pregunta == 3 &&
+                            strlen(trim((string) $respuesta)) > 0
+                        ) {
+
                             $bandera_comentario = true;
                         }
                     }
+
 
                     // dd('LLEGÓ AL FINAL', $id_envio);
                     // No hay que contar las respuestas, ya en esta parte sabemos si encuesta se ereposndió
@@ -200,34 +235,49 @@ class EncuestaController extends Controller
                     ->toArray();
             }
 
-            //Preguntas para crear formulario dinámico según preguntas 
+            // Preguntas de la nueva encuesta: Experiencia, Hotel y Restaurante
             $preguntas = Pregunta::query()
-                ->join('categoria', 'categoria.id_categoria', '=', 'pregunta.id_categoria')
-                ->where(
-                    'pregunta.id_encuesta',
-                    $id_encuesta
+                ->join(
+                    'categoria',
+                    'categoria.id_categoria',
+                    '=',
+                    'pregunta.id_categoria'
                 )
-                ->where(function ($query) use ($id_servicios){
-
-                    //Preguntas generales
-                    $query->whereNull(
-                        'categoria.id_servicio'
-                    );
-
-                    // Preguntas correspondientes a los servicios utilizados
-                    if(!empty($id_servicios)){
-
-                        $query->orWhereIn(
-                            'categoria.id_servicio',
-                            $id_servicios
-                        );
-                    }
+                ->where('pregunta.id_encuesta', $id_encuesta)
+                ->where(function ($query) {
+                    $query->whereIn('categoria.categoria', [
+                        'Experiencia',
+                        'Hotel',
+                        'Restaurante'
+                    ])
+                    ->orWhere(function ($subquery) {
+                        $subquery->where('categoria.categoria', 'Restaurante, Bar & Quincho')
+                            ->whereIn('pregunta.id_pregunta', [103, 104]);
+                    });
                 })
-                ->select('pregunta.*', 'categoria.categoria as nombre_categoria')
+                ->select(
+                    'pregunta.*',
+                    'categoria.categoria as nombre_categoria'
+                )
                 ->with('tipo_pregunta')
-                ->orderByRaw("CASE WHEN LOWER(categoria.categoria) = 'información general' THEN 0 ELSE 1 END")
+                ->orderByRaw("
+                    CASE categoria.categoria
+                        WHEN 'Experiencia' THEN 1
+                        WHEN 'Hotel' THEN 2
+                        WHEN 'Restaurante' THEN 3
+                        ELSE 4
+                    END
+                ")
+                ->orderByRaw("
+                    CASE
+                        WHEN pregunta.pregunta LIKE '¿Qué tan probable es que recomiendes Hotel MAE%'
+                        THEN 0
+                        ELSE 1
+                    END
+                ")
                 ->orderBy('pregunta.id_pregunta')
                 ->get();
+
 
             //Mostrar encuesta completa según corresponda 
             return view('encuesta.encuesta', [
